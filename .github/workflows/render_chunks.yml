@@ -151,6 +151,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: chunks-run-${{ github.run_number }}
+          CHUNK_INDEX: ${{ matrix.index }}
         run: |
           for attempt in 1 2 3 4 5; do
             if gh release upload "$TAG" "build/chunks/chunk_${CHUNK_INDEX}.mp4" --clobber; then
