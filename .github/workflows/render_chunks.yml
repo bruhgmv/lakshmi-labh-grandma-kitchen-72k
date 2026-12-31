@@ -59,6 +59,17 @@ jobs:
           CRF: ${{ inputs.crf }}
         run: node scripts/ci/plan-chunks.mjs --chunks="${CHUNKS}" --fps="${FPS}" --crf="${CRF}"
 
+      - name: Create chunk staging release (release assets bypass the Actions artifact storage quota)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: chunks-run-${{ github.run_number }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --prerelease --latest=false \
+              --title "chunks run ${GITHUB_RUN_NUMBER} (staging)" \
+              --notes "Staging release for the 12 parallel chunk files of run ${GITHUB_RUN_NUMBER}. Safe to delete after the final render releases."
+          fi
+
       - name: Plan summary
         run: |
           {
@@ -136,14 +147,21 @@ jobs:
           ls -lh "build/chunks/chunk_${CHUNK_INDEX}.mp4"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of default=nw=1 "build/chunks/chunk_${CHUNK_INDEX}.mp4"
 
-      - name: Upload chunk artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: chunk-${{ matrix.index }}
-          path: build/chunks/chunk_${{ matrix.index }}.mp4
-          if-no-files-found: error
-          retention-days: 3
-          compression-level: 0
+      - name: Upload chunk to staging release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: chunks-run-${{ github.run_number }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if gh release upload "$TAG" "build/chunks/chunk_${CHUNK_INDEX}.mp4" --clobber; then
+              echo "uploaded chunk_${CHUNK_INDEX}.mp4 on attempt ${attempt}"
+              exit 0
+            fi
+            echo "upload attempt ${attempt} failed, retrying in 15s"
+            sleep 15
+          done
+          echo "chunk upload failed after 5 attempts"
+          exit 1
 
   merge:
     name: merge + mux + verify + release
@@ -173,12 +191,14 @@ jobs:
           python3 scripts/build_audio.py
           ls -lh public/audio/master_mix.wav public/audio/sfx/
 
-      - name: Download all chunk artifacts (merged, flat)
-        uses: actions/download-artifact@v4
-        with:
-          pattern: chunk-*
-          path: build/chunks
-          merge-multiple: true
+      - name: Download all chunks from the staging release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: chunks-run-${{ github.run_number }}
+        run: |
+          mkdir -p build/chunks
+          gh release download "$TAG" --pattern 'chunk_*.mp4' --dir build/chunks --clobber
+          ls -lh build/chunks
 
       - name: Lossless concat + master audio mux + ffprobe verify
         env:
@@ -189,7 +209,8 @@ jobs:
           ls -lh build/chunks
           node scripts/ci/merge-chunks.mjs --dir=build/chunks --chunks="${CHUNKS}" --total="${TOTAL}" --fps="${FPS}"
 
-      - name: Upload final film artifact
+      - name: Upload final film artifact (non-blocking; Release asset is the primary deliverable)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: final-lakshmi-labh-grandma-kitchen-60fps

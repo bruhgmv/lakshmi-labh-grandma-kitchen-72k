@@ -62,11 +62,17 @@ npm run render                                   # full local 1080p60 video-only
 
 `.github/workflows/render_chunks.yml` (`workflow_dispatch` only):
 
-1. **plan** — `scripts/ci/plan-chunks.mjs` splits `audio_analysis.json` totalFrames into 12 contiguous ranges.
+> Chunk transfer uses **GitHub Release assets** on a per-run staging prerelease (`chunks-run-<run_number>`),
+> not Actions artifacts. Actions artifact storage on the Free plan is a 500 MB account-wide quota that fills
+> instantly with twelve ~100 MB 1080p60 chunks; release assets do not count against it. The final film is
+> published as a normal GitHub Release asset, and the Actions-artifact upload is kept as a non-blocking extra.
+
+1. **plan** — `scripts/ci/plan-chunks.mjs` splits `audio_analysis.json` totalFrames into 12 contiguous ranges
+   and creates the staging prerelease `chunks-run-<run_number>`.
 2. **render_chunk × 12** (`max-parallel: 12`, `ubuntu-latest`) — each renders its frame range with:
-   `--muted --codec=h264 --crf=15 --x264-preset=medium --pixel-format=yuv420p --gl=swiftshader --chromium-flags='{"no-sandbox": true, "disable-dev-shm-usage": true}'`, uploads `chunk-N.mp4`.
+   `--muted --codec=h264 --crf=15 --x264-preset=medium --pixel-format=yuv420p --gl=swiftshader --chromium-flags='{"no-sandbox": true, "disable-dev-shm-usage": true}'`, then uploads `chunk_N.mp4` to the staging release with 5 retries.
    (Remotion CLI 4.0.551 only accepts `--chromium-flags` JSON; there is no `--chromium-options` flag, so the same two Chromium switches are passed as JSON.)
-3. **merge** — rebuilds `master_mix.wav`, runs `scripts/ci/merge-chunks.mjs`:
+3. **merge** — downloads `chunk_*.mp4` from the staging release, rebuilds `master_mix.wav`, runs `scripts/ci/merge-chunks.mjs`:
    `ffmpeg -f concat -safe 0 -i concat.txt -i master_mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart -shortest`,
    verifies with `ffprobe` (h264 1920×1080 60 fps, frame count, duration, aac 48 kHz stereo), uploads
    `final_lakshmi_labh_grandma_kitchen_60fps.mp4` as Actions Artifact and GitHub Release asset (`render-<run>-crf15`).

@@ -191,7 +191,7 @@ for (const token of [
   '--muted', '--frames=', '--codec=h264', '--x264-preset=medium', '--pixel-format=yuv420p', '--gl=swiftshader',
   `--chromium-flags='{"no-sandbox": true, "disable-dev-shm-usage": true}'`, 'max-parallel: 12',
   'final_lakshmi_labh_grandma_kitchen_60fps.mp4', 'master_mix.wav', 'gh release',
-  'actions/upload-artifact@v4', 'actions/download-artifact@v4', 'fromJson(needs.plan.outputs.matrix)',
+  'gh release upload', 'gh release download', 'chunks-run-${{ github.run_number }}', 'fromJson(needs.plan.outputs.matrix)',
   'analyze_audio.py', 'build_audio.py', "'-c:a', 'aac'", '320k',
 ]) {
   if (token === "'-c:a', 'aac'" || token === '320k') continue;
