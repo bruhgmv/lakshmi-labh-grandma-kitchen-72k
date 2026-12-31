@@ -1,0 +1,227 @@
+name: render_chunks
+
+# LAKSHMI LABH - "Grandma's 8 Kitchen & Ration Secrets -> Rs.72,000/Yr -> Rs.30.27L"
+# Parallel 12-chunk 1080p60 render (video only) -> lossless concat (-c:v copy)
+# -> AAC 320k mux with public/audio/master_mix.wav (rebuilt from committed VO.wav)
+# -> ffprobe verify -> GitHub Release asset + Actions artifact.
+# Trigger: workflow_dispatch only (one dispatch = one run).
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: 'Number of parallel render chunks (contiguous frame ranges)'
+        required: true
+        default: '12'
+        type: string
+      fps:
+        description: 'Output frame rate (film is authored at 60)'
+        required: true
+        default: '60'
+        type: string
+      crf:
+        description: 'H.264 CRF (x264 preset medium, yuv420p)'
+        required: true
+        default: '15'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-chunks-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '20'
+  ENTRY_POINT: src/index.ts
+  COMPOSITION: LakshmiLabh
+  CONCURRENCY: '2'
+
+jobs:
+  plan:
+    name: plan chunks
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      total: ${{ steps.plan.outputs.total }}
+      fps: ${{ steps.plan.outputs.fps }}
+      crf: ${{ steps.plan.outputs.crf }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plan contiguous frame ranges from audio_analysis.json
+        id: plan
+        env:
+          CHUNKS: ${{ inputs.chunks }}
+          FPS: ${{ inputs.fps }}
+          CRF: ${{ inputs.crf }}
+        run: node scripts/ci/plan-chunks.mjs --chunks="${CHUNKS}" --fps="${FPS}" --crf="${CRF}"
+
+      - name: Plan summary
+        run: |
+          {
+            echo "### Render plan - LAKSHMI LABH Grandma's Kitchen 72K"
+            echo ""
+            echo "- Total frames: \`${{ steps.plan.outputs.total }}\`"
+            echo "- Chunks: \`${{ steps.plan.outputs.count }}\`"
+            echo "- FPS: \`${{ steps.plan.outputs.fps }}\` | CRF: \`${{ steps.plan.outputs.crf }}\`"
+            echo "- Film: 1920x1080 | H.264 + AAC 320k | source audio \`public/audio/master_mix.wav\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  render_chunk:
+    name: render chunk ${{ matrix.index }} (${{ matrix.start }}-${{ matrix.end }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install ffmpeg, Chromium deps, and Noto/emoji fonts
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ffmpeg \
+            fonts-noto-core fonts-noto-extra fonts-noto-color-emoji \
+            libnss3 libdbus-1-3 libdrm2 libgbm1 libgbm-dev \
+            libxrandr2 libxkbcommon0 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libx11-xcb1 libxcb-dri3-0 libcairo2 libpango-1.0-0 \
+            libxss1 libxtst6 libnspr4 libatspi2.0-0 libxcursor1
+          if apt-cache show libasound2t64 >/dev/null 2>&1; then
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+              libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libglib2.0-0t64 libgtk-3-0t64
+          else
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+              libasound2 libatk1.0-0 libatk-bridge2.0-0 libcups2 libglib2.0-0 libgtk-3-0
+          fi
+
+      - name: Ensure Remotion headless browser
+        run: npx --no-install remotion browser ensure
+
+      - name: Render chunk ${{ matrix.index }} (video only)
+        env:
+          CHUNK_INDEX: ${{ matrix.index }}
+          CHUNK_START: ${{ matrix.start }}
+          CHUNK_END: ${{ matrix.end }}
+          FPS: ${{ needs.plan.outputs.fps }}
+          CRF: ${{ needs.plan.outputs.crf }}
+        run: |
+          mkdir -p build/chunks
+          npx --no-install remotion render "${ENTRY_POINT}" "${COMPOSITION}" "build/chunks/chunk_${CHUNK_INDEX}.mp4" \
+            --muted \
+            --frames="${CHUNK_START}-${CHUNK_END}" \
+            --fps="${FPS}" \
+            --codec=h264 \
+            --crf="${CRF}" \
+            --x264-preset=medium \
+            --pixel-format=yuv420p \
+            --gl=swiftshader \
+            --concurrency="${CONCURRENCY}" \
+            --chromium-flags='{"no-sandbox": true, "disable-dev-shm-usage": true}' \
+            --log=info
+          ls -lh "build/chunks/chunk_${CHUNK_INDEX}.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of default=nw=1 "build/chunks/chunk_${CHUNK_INDEX}.mp4"
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: build/chunks/chunk_${{ matrix.index }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  merge:
+    name: merge + mux + verify + release
+    needs: [plan, render_chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ffmpeg + numpy/scipy for the master audio rebuild
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
+          python3 -m pip install --quiet numpy scipy
+
+      - name: Rebuild master_mix.wav from VO.wav + timeline_map.json
+        run: |
+          python3 scripts/analyze_audio.py
+          python3 scripts/build_audio.py
+          ls -lh public/audio/master_mix.wav public/audio/sfx/
+
+      - name: Download all chunk artifacts (merged, flat)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: build/chunks
+          merge-multiple: true
+
+      - name: Lossless concat + master audio mux + ffprobe verify
+        env:
+          CHUNKS: ${{ needs.plan.outputs.count }}
+          TOTAL: ${{ needs.plan.outputs.total }}
+          FPS: ${{ needs.plan.outputs.fps }}
+        run: |
+          ls -lh build/chunks
+          node scripts/ci/merge-chunks.mjs --dir=build/chunks --chunks="${CHUNKS}" --total="${TOTAL}" --fps="${FPS}"
+
+      - name: Upload final film artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-lakshmi-labh-grandma-kitchen-60fps
+          path: build/final/final_lakshmi_labh_grandma_kitchen_60fps.mp4
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish GitHub Release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: render-${{ github.run_number }}-crf${{ needs.plan.outputs.crf }}
+        run: |
+          FILE="build/final/final_lakshmi_labh_grandma_kitchen_60fps.mp4"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" \
+              --title "LAKSHMI LABH - Grandma's Kitchen 72K | 1080p60 (run ${GITHUB_RUN_NUMBER})" \
+              --notes "Rendered in ${{ needs.plan.outputs.count }} parallel chunks on GitHub Actions, concatenated losslessly (-c:v copy), muxed with public/audio/master_mix.wav (AAC 320k, -14 LUFS). Source run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+              --latest=false
+          fi
+
+      - name: Release summary
+        env:
+          TAG: render-${{ github.run_number }}-crf${{ needs.plan.outputs.crf }}
+        run: |
+          {
+            echo ""
+            echo "### Download"
+            echo ""
+            echo "- Artifact: \`final-lakshmi-labh-grandma-kitchen-60fps\` -> \`final_lakshmi_labh_grandma_kitchen_60fps.mp4\`"
+            echo "- Release: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+            echo "- Chunks merged: \`${{ needs.plan.outputs.count }}\` | CRF \`${{ needs.plan.outputs.crf }}\` | FPS \`${{ needs.plan.outputs.fps }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

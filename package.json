@@ -1,0 +1,34 @@
+{
+  "name": "lakshmi-labh-grandma-kitchen-72k",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAKSHMI LABH - Grandma's 8 Kitchen & Ration Secrets -> Rs.72,000/Yr -> Rs.30.27L. Full-bleed documentary HUD film, 1920x1080 @ 60fps, Remotion 4, cloud-rendered in 12 parallel chunks.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "stills": "node scripts/render-stills.mjs",
+    "stills:qa": "node scripts/render-stills.mjs --qa",
+    "render": "remotion render src/index.ts LakshmiLabh output/final_lakshmi_labh_grandma_kitchen_60fps.mp4 --muted --codec=h264 --crf=15 --x264-preset=medium --pixel-format=yuv420p --gl=swiftshader",
+    "audio:analyze": "python scripts/analyze_audio.py",
+    "audio:build": "python scripts/build_audio.py",
+    "meta:build": "python scripts/build_meta.py",
+    "verify": "node scripts/verify-project.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/motion-blur": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

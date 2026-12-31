@@ -1,0 +1,13 @@
+node_modules/
+build/
+output/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+*.log
+public/audio/master_mix.wav
+build/master_mix_pre.wav
+

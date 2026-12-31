@@ -1,0 +1,1225 @@
+{
+ "brand": {
+  "badge": "LL",
+  "name": "LAKSHMI LABH"
+ },
+ "duration": 893.47,
+ "fps": 60,
+ "totalFrames": 53608,
+ "chapters": [
+  {
+   "id": "HOOK",
+   "startSec": 0.0,
+   "endSec": 143.0,
+   "startFrame": 0,
+   "endFrame": 8580
+  },
+  {
+   "id": "#1 BULK",
+   "startSec": 143.0,
+   "endSec": 215.0,
+   "startFrame": 8580,
+   "endFrame": 12900
+  },
+  {
+   "id": "#2 FRIDGE",
+   "startSec": 215.0,
+   "endSec": 291.0,
+   "startFrame": 12900,
+   "endFrame": 17460
+  },
+  {
+   "id": "#3 APPS",
+   "startSec": 291.0,
+   "endSec": 360.0,
+   "startFrame": 17460,
+   "endFrame": 21600
+  },
+  {
+   "id": "#4 GAS",
+   "startSec": 360.0,
+   "endSec": 427.0,
+   "startFrame": 21600,
+   "endFrame": 25620
+  },
+  {
+   "id": "#5 LIST",
+   "startSec": 427.0,
+   "endSec": 496.0,
+   "startFrame": 25620,
+   "endFrame": 29760
+  },
+  {
+   "id": "#6 HOME",
+   "startSec": 496.0,
+   "endSec": 563.0,
+   "startFrame": 29760,
+   "endFrame": 33780
+  },
+  {
+   "id": "#7 SEASON",
+   "startSec": 563.0,
+   "endSec": 620.0,
+   "startFrame": 33780,
+   "endFrame": 37200
+  },
+  {
+   "id": "#8 PANTRY",
+   "startSec": 620.0,
+   "endSec": 692.0,
+   "startFrame": 37200,
+   "endFrame": 41520
+  },
+  {
+   "id": "₹72K→₹30L",
+   "startSec": 692.0,
+   "endSec": 859.0,
+   "startFrame": 41520,
+   "endFrame": 51540
+  },
+  {
+   "id": "SHARE",
+   "startSec": 859.0,
+   "endSec": 895.0,
+   "startFrame": 51540,
+   "endFrame": 53608
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "id": "IMG_01",
+   "file": "images/IMG_01.png",
+   "motion": "zoomIn",
+   "startSec": 0.0,
+   "endSec": 13.0,
+   "startFrame": 0,
+   "endFrame": 780
+  },
+  {
+   "n": 2,
+   "id": "IMG_02",
+   "file": "images/IMG_02.png",
+   "motion": "panRight",
+   "startSec": 13.0,
+   "endSec": 27.0,
+   "startFrame": 780,
+   "endFrame": 1620
+  },
+  {
+   "n": 3,
+   "id": "IMG_03",
+   "file": "images/IMG_03.png",
+   "motion": "zoomIn",
+   "startSec": 27.0,
+   "endSec": 43.0,
+   "startFrame": 1620,
+   "endFrame": 2580
+  },
+  {
+   "n": 4,
+   "id": "IMG_04",
+   "file": "images/IMG_04.png",
+   "motion": "panLeft",
+   "startSec": 43.0,
+   "endSec": 54.0,
+   "startFrame": 2580,
+   "endFrame": 3240
+  },
+  {
+   "n": 5,
+   "id": "IMG_05",
+   "file": "images/IMG_05.png",
+   "motion": "zoomIn",
+   "startSec": 54.0,
+   "endSec": 70.0,
+   "startFrame": 3240,
+   "endFrame": 4200
+  },
+  {
+   "n": 6,
+   "id": "IMG_06",
+   "file": "images/IMG_06.png",
+   "motion": "zoomOut",
+   "startSec": 70.0,
+   "endSec": 80.0,
+   "startFrame": 4200,
+   "endFrame": 4800
+  },
+  {
+   "n": 7,
+   "id": "IMG_07",
+   "file": "images/IMG_07.png",
+   "motion": "panRight",
+   "startSec": 80.0,
+   "endSec": 99.0,
+   "startFrame": 4800,
+   "endFrame": 5940
+  },
+  {
+   "n": 8,
+   "id": "IMG_08",
+   "file": "images/IMG_08.png",
+   "motion": "zoomIn",
+   "startSec": 99.0,
+   "endSec": 119.0,
+   "startFrame": 5940,
+   "endFrame": 7140
+  },
+  {
+   "n": 9,
+   "id": "IMG_09",
+   "file": "images/IMG_09.png",
+   "motion": "panLeft",
+   "startSec": 119.0,
+   "endSec": 131.0,
+   "startFrame": 7140,
+   "endFrame": 7860
+  },
+  {
+   "n": 10,
+   "id": "IMG_10",
+   "file": "images/IMG_10.png",
+   "motion": "zoomIn",
+   "startSec": 131.0,
+   "endSec": 143.0,
+   "startFrame": 7860,
+   "endFrame": 8580
+  },
+  {
+   "n": 11,
+   "id": "IMG_11",
+   "file": "images/IMG_11.png",
+   "motion": "panRight",
+   "startSec": 143.0,
+   "endSec": 155.0,
+   "startFrame": 8580,
+   "endFrame": 9300
+  },
+  {
+   "n": 12,
+   "id": "IMG_12",
+   "file": "images/IMG_12.png",
+   "motion": "zoomIn",
+   "startSec": 155.0,
+   "endSec": 170.0,
+   "startFrame": 9300,
+   "endFrame": 10200
+  },
+  {
+   "n": 13,
+   "id": "IMG_13",
+   "file": "images/IMG_13.png",
+   "motion": "zoomOut",
+   "startSec": 170.0,
+   "endSec": 179.0,
+   "startFrame": 10200,
+   "endFrame": 10740
+  },
+  {
+   "n": 14,
+   "id": "IMG_14",
+   "file": "images/IMG_14.png",
+   "motion": "panLeft",
+   "startSec": 179.0,
+   "endSec": 198.0,
+   "startFrame": 10740,
+   "endFrame": 11880
+  },
+  {
+   "n": 15,
+   "id": "IMG_15",
+   "file": "images/IMG_15.png",
+   "motion": "zoomIn",
+   "startSec": 198.0,
+   "endSec": 215.0,
+   "startFrame": 11880,
+   "endFrame": 12900
+  },
+  {
+   "n": 16,
+   "id": "IMG_16",
+   "file": "images/IMG_16.png",
+   "motion": "panRight",
+   "startSec": 215.0,
+   "endSec": 236.0,
+   "startFrame": 12900,
+   "endFrame": 14160
+  },
+  {
+   "n": 17,
+   "id": "IMG_17",
+   "file": "images/IMG_17.png",
+   "motion": "zoomIn",
+   "startSec": 236.0,
+   "endSec": 246.0,
+   "startFrame": 14160,
+   "endFrame": 14760
+  },
+  {
+   "n": 18,
+   "id": "IMG_18",
+   "file": "images/IMG_18.png",
+   "motion": "panLeft",
+   "startSec": 246.0,
+   "endSec": 264.0,
+   "startFrame": 14760,
+   "endFrame": 15840
+  },
+  {
+   "n": 19,
+   "id": "IMG_19",
+   "file": "images/IMG_19.png",
+   "motion": "zoomIn",
+   "startSec": 264.0,
+   "endSec": 274.0,
+   "startFrame": 15840,
+   "endFrame": 16440
+  },
+  {
+   "n": 20,
+   "id": "IMG_20",
+   "file": "images/IMG_20.png",
+   "motion": "zoomOut",
+   "startSec": 274.0,
+   "endSec": 291.0,
+   "startFrame": 16440,
+   "endFrame": 17460
+  },
+  {
+   "n": 21,
+   "id": "IMG_21",
+   "file": "images/IMG_21.png",
+   "motion": "panRight",
+   "startSec": 291.0,
+   "endSec": 309.0,
+   "startFrame": 17460,
+   "endFrame": 18540
+  },
+  {
+   "n": 22,
+   "id": "IMG_22",
+   "file": "images/IMG_22.png",
+   "motion": "zoomIn",
+   "startSec": 309.0,
+   "endSec": 324.0,
+   "startFrame": 18540,
+   "endFrame": 19440
+  },
+  {
+   "n": 23,
+   "id": "IMG_23",
+   "file": "images/IMG_23.png",
+   "motion": "panLeft",
+   "startSec": 324.0,
+   "endSec": 335.0,
+   "startFrame": 19440,
+   "endFrame": 20100
+  },
+  {
+   "n": 24,
+   "id": "IMG_24",
+   "file": "images/IMG_24.png",
+   "motion": "zoomIn",
+   "startSec": 335.0,
+   "endSec": 351.0,
+   "startFrame": 20100,
+   "endFrame": 21060
+  },
+  {
+   "n": 25,
+   "id": "IMG_25",
+   "file": "images/IMG_25.png",
+   "motion": "zoomOut",
+   "startSec": 351.0,
+   "endSec": 360.0,
+   "startFrame": 21060,
+   "endFrame": 21600
+  },
+  {
+   "n": 26,
+   "id": "IMG_26",
+   "file": "images/IMG_26.png",
+   "motion": "panRight",
+   "startSec": 360.0,
+   "endSec": 378.0,
+   "startFrame": 21600,
+   "endFrame": 22680
+  },
+  {
+   "n": 27,
+   "id": "IMG_27",
+   "file": "images/IMG_27.png",
+   "motion": "zoomIn",
+   "startSec": 378.0,
+   "endSec": 394.0,
+   "startFrame": 22680,
+   "endFrame": 23640
+  },
+  {
+   "n": 28,
+   "id": "IMG_28",
+   "file": "images/IMG_28.png",
+   "motion": "panLeft",
+   "startSec": 394.0,
+   "endSec": 406.0,
+   "startFrame": 23640,
+   "endFrame": 24360
+  },
+  {
+   "n": 29,
+   "id": "IMG_29",
+   "file": "images/IMG_29.png",
+   "motion": "zoomIn",
+   "startSec": 406.0,
+   "endSec": 416.0,
+   "startFrame": 24360,
+   "endFrame": 24960
+  },
+  {
+   "n": 30,
+   "id": "IMG_30",
+   "file": "images/IMG_30.png",
+   "motion": "zoomOut",
+   "startSec": 416.0,
+   "endSec": 427.0,
+   "startFrame": 24960,
+   "endFrame": 25620
+  },
+  {
+   "n": 31,
+   "id": "IMG_31",
+   "file": "images/IMG_31.png",
+   "motion": "panRight",
+   "startSec": 427.0,
+   "endSec": 442.0,
+   "startFrame": 25620,
+   "endFrame": 26520
+  },
+  {
+   "n": 32,
+   "id": "IMG_32",
+   "file": "images/IMG_32.png",
+   "motion": "zoomIn",
+   "startSec": 442.0,
+   "endSec": 459.0,
+   "startFrame": 26520,
+   "endFrame": 27540
+  },
+  {
+   "n": 33,
+   "id": "IMG_33",
+   "file": "images/IMG_33.png",
+   "motion": "panLeft",
+   "startSec": 459.0,
+   "endSec": 467.0,
+   "startFrame": 27540,
+   "endFrame": 28020
+  },
+  {
+   "n": 34,
+   "id": "IMG_34",
+   "file": "images/IMG_34.png",
+   "motion": "zoomIn",
+   "startSec": 467.0,
+   "endSec": 476.0,
+   "startFrame": 28020,
+   "endFrame": 28560
+  },
+  {
+   "n": 35,
+   "id": "IMG_35",
+   "file": "images/IMG_35.png",
+   "motion": "zoomOut",
+   "startSec": 476.0,
+   "endSec": 496.0,
+   "startFrame": 28560,
+   "endFrame": 29760
+  },
+  {
+   "n": 36,
+   "id": "IMG_36",
+   "file": "images/IMG_36.png",
+   "motion": "panRight",
+   "startSec": 496.0,
+   "endSec": 511.0,
+   "startFrame": 29760,
+   "endFrame": 30660
+  },
+  {
+   "n": 37,
+   "id": "IMG_37",
+   "file": "images/IMG_37.png",
+   "motion": "zoomIn",
+   "startSec": 511.0,
+   "endSec": 527.0,
+   "startFrame": 30660,
+   "endFrame": 31620
+  },
+  {
+   "n": 38,
+   "id": "IMG_38",
+   "file": "images/IMG_38.png",
+   "motion": "panLeft",
+   "startSec": 527.0,
+   "endSec": 537.0,
+   "startFrame": 31620,
+   "endFrame": 32220
+  },
+  {
+   "n": 39,
+   "id": "IMG_39",
+   "file": "images/IMG_39.png",
+   "motion": "zoomIn",
+   "startSec": 537.0,
+   "endSec": 548.0,
+   "startFrame": 32220,
+   "endFrame": 32880
+  },
+  {
+   "n": 40,
+   "id": "IMG_40",
+   "file": "images/IMG_40.png",
+   "motion": "zoomOut",
+   "startSec": 548.0,
+   "endSec": 563.0,
+   "startFrame": 32880,
+   "endFrame": 33780
+  },
+  {
+   "n": 41,
+   "id": "IMG_41",
+   "file": "images/IMG_41.png",
+   "motion": "panRight",
+   "startSec": 563.0,
+   "endSec": 580.0,
+   "startFrame": 33780,
+   "endFrame": 34800
+  },
+  {
+   "n": 42,
+   "id": "IMG_42",
+   "file": "images/IMG_42.png",
+   "motion": "zoomIn",
+   "startSec": 580.0,
+   "endSec": 601.0,
+   "startFrame": 34800,
+   "endFrame": 36060
+  },
+  {
+   "n": 43,
+   "id": "IMG_43",
+   "file": "images/IMG_43.png",
+   "motion": "panLeft",
+   "startSec": 601.0,
+   "endSec": 620.0,
+   "startFrame": 36060,
+   "endFrame": 37200
+  },
+  {
+   "n": 44,
+   "id": "IMG_44",
+   "file": "images/IMG_44.png",
+   "motion": "zoomIn",
+   "startSec": 620.0,
+   "endSec": 633.0,
+   "startFrame": 37200,
+   "endFrame": 37980
+  },
+  {
+   "n": 45,
+   "id": "IMG_45",
+   "file": "images/IMG_45.png",
+   "motion": "zoomOut",
+   "startSec": 633.0,
+   "endSec": 649.0,
+   "startFrame": 37980,
+   "endFrame": 38940
+  },
+  {
+   "n": 46,
+   "id": "IMG_46",
+   "file": "images/IMG_46.png",
+   "motion": "panRight",
+   "startSec": 649.0,
+   "endSec": 666.0,
+   "startFrame": 38940,
+   "endFrame": 39960
+  },
+  {
+   "n": 47,
+   "id": "IMG_47",
+   "file": "images/IMG_47.png",
+   "motion": "zoomIn",
+   "startSec": 666.0,
+   "endSec": 675.0,
+   "startFrame": 39960,
+   "endFrame": 40500
+  },
+  {
+   "n": 48,
+   "id": "IMG_48",
+   "file": "images/IMG_48.png",
+   "motion": "panLeft",
+   "startSec": 675.0,
+   "endSec": 692.0,
+   "startFrame": 40500,
+   "endFrame": 41520
+  },
+  {
+   "n": 49,
+   "id": "IMG_49",
+   "file": "images/IMG_49.png",
+   "motion": "zoomIn",
+   "startSec": 692.0,
+   "endSec": 703.0,
+   "startFrame": 41520,
+   "endFrame": 42180
+  },
+  {
+   "n": 50,
+   "id": "IMG_50",
+   "file": "images/IMG_50.png",
+   "motion": "panRight",
+   "startSec": 703.0,
+   "endSec": 715.0,
+   "startFrame": 42180,
+   "endFrame": 42900
+  },
+  {
+   "n": 51,
+   "id": "IMG_51",
+   "file": "images/IMG_51.png",
+   "motion": "zoomIn",
+   "startSec": 715.0,
+   "endSec": 727.0,
+   "startFrame": 42900,
+   "endFrame": 43620
+  },
+  {
+   "n": 52,
+   "id": "IMG_52",
+   "file": "images/IMG_52.png",
+   "motion": "zoomOut",
+   "startSec": 727.0,
+   "endSec": 738.0,
+   "startFrame": 43620,
+   "endFrame": 44280
+  },
+  {
+   "n": 53,
+   "id": "IMG_53",
+   "file": "images/IMG_53.png",
+   "motion": "panLeft",
+   "startSec": 738.0,
+   "endSec": 753.0,
+   "startFrame": 44280,
+   "endFrame": 45180
+  },
+  {
+   "n": 54,
+   "id": "IMG_54",
+   "file": "images/IMG_54.png",
+   "motion": "zoomIn",
+   "startSec": 753.0,
+   "endSec": 766.0,
+   "startFrame": 45180,
+   "endFrame": 45960
+  },
+  {
+   "n": 55,
+   "id": "IMG_55",
+   "file": "images/IMG_55.png",
+   "motion": "panRight",
+   "startSec": 766.0,
+   "endSec": 786.0,
+   "startFrame": 45960,
+   "endFrame": 47160
+  },
+  {
+   "n": 56,
+   "id": "IMG_56",
+   "file": "images/IMG_56.png",
+   "motion": "zoomIn",
+   "startSec": 786.0,
+   "endSec": 805.0,
+   "startFrame": 47160,
+   "endFrame": 48300
+  },
+  {
+   "n": 57,
+   "id": "IMG_57",
+   "file": "images/IMG_57.png",
+   "motion": "zoomOut",
+   "startSec": 805.0,
+   "endSec": 815.0,
+   "startFrame": 48300,
+   "endFrame": 48900
+  },
+  {
+   "n": 58,
+   "id": "IMG_58",
+   "file": "images/IMG_58.png",
+   "motion": "panLeft",
+   "startSec": 815.0,
+   "endSec": 835.0,
+   "startFrame": 48900,
+   "endFrame": 50100
+  },
+  {
+   "n": 59,
+   "id": "IMG_59",
+   "file": "images/IMG_59.png",
+   "motion": "zoomIn",
+   "startSec": 835.0,
+   "endSec": 860.0,
+   "startFrame": 50100,
+   "endFrame": 51600
+  },
+  {
+   "n": 60,
+   "id": "IMG_60",
+   "file": "images/IMG_60.png",
+   "motion": "panRight",
+   "startSec": 860.0,
+   "endSec": 875.0,
+   "startFrame": 51600,
+   "endFrame": 52500
+  },
+  {
+   "n": 61,
+   "id": "IMG_61",
+   "file": "images/IMG_61.png",
+   "motion": "zoomIn",
+   "startSec": 875.0,
+   "endSec": 885.0,
+   "startFrame": 52500,
+   "endFrame": 53100
+  },
+  {
+   "n": 62,
+   "id": "IMG_62",
+   "file": "images/IMG_62.png",
+   "motion": "zoomOut",
+   "startSec": 885.0,
+   "endSec": 893.47,
+   "startFrame": 53100,
+   "endFrame": 53608
+  }
+ ],
+ "overlays": [
+  {
+   "start": 1.0,
+   "end": 12.5,
+   "type": "SideInfoCard",
+   "title": "KARTHIK • ₹38,000 SALARY",
+   "subtitle": "KITCHEN & RATION BUDGET: ₹14,000 / MO",
+   "sfx": "whoosh_soft",
+   "startFrame": 60,
+   "endFrame": 750
+  },
+  {
+   "start": 13.5,
+   "end": 26.5,
+   "type": "TiltedAlertStamp",
+   "title": "20TH OF MONTH = ₹0 LEFT! (LAST 10 DAYS CREDIT CARD) ⚠️",
+   "sfx": "stamp_thud",
+   "startFrame": 810,
+   "endFrame": 1590
+  },
+  {
+   "start": 27.5,
+   "end": 42.5,
+   "type": "SideInfoCard",
+   "title": "72-YR GRANDMA ANNAPURNAMA ARRIVES",
+   "subtitle": "SRAVANI: \"PRICES TOO HIGH — ₹0 SAVED!\"",
+   "sfx": "whoosh_soft",
+   "startFrame": 1650,
+   "endFrame": 2550
+  },
+  {
+   "start": 44.0,
+   "end": 69.5,
+   "type": "RollingCounterCard",
+   "label": "SILENT KITCHEN LEAKS FOUND",
+   "from": 0,
+   "to": 72000,
+   "prefix": "₹",
+   "suffix": " / YR",
+   "pill": "₹6,000 / MO WITHOUT CUTTING FOOD ✓",
+   "pillColor": "emerald",
+   "sfx": "counter_tick",
+   "startFrame": 2640,
+   "endFrame": 4170
+  },
+  {
+   "start": 70.5,
+   "end": 79.5,
+   "type": "FlowStepRow",
+   "steps": [
+    "₹6,000 / MO SAVED",
+    "10 YEARS COMPOUNDED",
+    "₹14 LAKHS+ CORPUS ✓"
+   ],
+   "sfx": "gold_bell",
+   "startFrame": 4230,
+   "endFrame": 4770
+  },
+  {
+   "start": 80.5,
+   "end": 98.5,
+   "type": "GoldRuleCard",
+   "title": "8 DESI KITCHEN & RATION SECRETS",
+   "subtitle": "REAL AP & TELANGANA MIDDLE-CLASS MATH",
+   "sfx": "gold_bell",
+   "startFrame": 4830,
+   "endFrame": 5910
+  },
+  {
+   "start": 100.0,
+   "end": 118.5,
+   "type": "SideInfoCard",
+   "title": "RAJAHMUNDRY • RENTED HOME",
+   "subtitle": "MODERN HABITS SILENTLY DRAINING BUDGET",
+   "sfx": "whoosh_soft",
+   "startFrame": 6000,
+   "endFrame": 7110
+  },
+  {
+   "start": 131.5,
+   "end": 142.5,
+   "type": "EmeraldCard",
+   "title": "GRANDMA'S CHALLENGE: 8 CHANGES = +₹6,000/MO ✓",
+   "subtitle": "START FROM TOMORROW MORNING",
+   "sfx": "emerald_chime",
+   "startFrame": 7890,
+   "endFrame": 8550
+  },
+  {
+   "start": 144.0,
+   "end": 169.5,
+   "type": "TiltedAlertStamp",
+   "title": "SECRET #1 TRAP: ₹10–₹50 PACKETS COST +20% TO +30%! ✕",
+   "sfx": "stamp_thud",
+   "startFrame": 8640,
+   "endFrame": 10170
+  },
+  {
+   "start": 179.5,
+   "end": 203.0,
+   "type": "SequentialPillRow",
+   "pills": [
+    "MONTHLY BULK",
+    "WHOLESALE / RYTHU BAZAAR",
+    "BAY / NEEM LEAF STORAGE ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 10770,
+   "endFrame": 12180
+  },
+  {
+   "start": 204.0,
+   "end": 214.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #1 MONTHLY SAVING",
+   "from": 0,
+   "to": 1100,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "WHOLESALE BULK RULE ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 12240,
+   "endFrame": 12870
+  },
+  {
+   "start": 216.0,
+   "end": 245.5,
+   "type": "TiltedAlertStamp",
+   "title": "SECRET #2 TRAP: 20% VEGGIES ROT IN FRIDGE BACK! ✕",
+   "sfx": "stamp_thud",
+   "startFrame": 12960,
+   "endFrame": 14730
+  },
+  {
+   "start": 246.5,
+   "end": 273.5,
+   "type": "SequentialPillRow",
+   "pills": [
+    "CLEAR GLASS BOXES",
+    "FIRST IN, FIRST OUT (FIFO)",
+    "BUY FOR 3 DAYS ONLY ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 14790,
+   "endFrame": 16410
+  },
+  {
+   "start": 274.5,
+   "end": 290.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #2 MONTHLY SAVING",
+   "from": 0,
+   "to": 800,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "ZERO FRIDGE WASTE ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 16470,
+   "endFrame": 17430
+  },
+  {
+   "start": 292.0,
+   "end": 323.5,
+   "type": "TiltedAlertStamp",
+   "title": "SECRET #3: ₹40 MILK ORDER → ₹200+ IMPULSE BILL + FEES! ⚠️",
+   "sfx": "stamp_thud",
+   "startFrame": 17520,
+   "endFrame": 19410
+  },
+  {
+   "start": 335.5,
+   "end": 350.5,
+   "type": "SequentialPillRow",
+   "pills": [
+    "STOP 10-MIN APPS",
+    "FRESH CHAKKI ATTA",
+    "LOCAL UNPOLISHED DAL ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 20130,
+   "endFrame": 21030
+  },
+  {
+   "start": 351.5,
+   "end": 359.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #3 MONTHLY SAVING",
+   "from": 0,
+   "to": 1000,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "NO CONVENIENCE TAX ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 21090,
+   "endFrame": 21570
+  },
+  {
+   "start": 361.0,
+   "end": 377.5,
+   "type": "SideInfoCard",
+   "title": "SECRET #4: LPG & POWER FORMULA",
+   "subtitle": "₹900 GAS CYLINDER ENDING IN 30 DAYS!",
+   "sfx": "whoosh_soft",
+   "startFrame": 21660,
+   "endFrame": 22650
+  },
+  {
+   "start": 378.5,
+   "end": 415.5,
+   "type": "ChecklistCard",
+   "title": "3 TINY GAS & FRIDGE HABITS",
+   "items": [
+    {
+     "at": 379.0,
+     "text": "1. SOAK DAL/RICE 30 MINS + LID = -30% GAS ✓",
+     "atFrame": 22740
+    },
+    {
+     "at": 395.0,
+     "text": "2. SMALL POT ON SMALL BURNER + SIMMER ✓",
+     "atFrame": 23700
+    },
+    {
+     "at": 407.0,
+     "text": "3. COOL FOOD BEFORE FRIDGE + MEDIUM DIAL ✓",
+     "atFrame": 24420
+    }
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 22710,
+   "endFrame": 24930
+  },
+  {
+   "start": 416.5,
+   "end": 426.5,
+   "type": "RollingCounterCard",
+   "label": "CYLINDER LASTS 50–55 DAYS",
+   "from": 0,
+   "to": 550,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "GAS & POWER SAVED ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 24990,
+   "endFrame": 25590
+  },
+  {
+   "start": 428.0,
+   "end": 458.5,
+   "type": "TiltedAlertStamp",
+   "title": "SECRET #5 TRAP: HUNGRY SHOPPING + BLIND UPI = ₹4,000+ BILL! ✕",
+   "sfx": "stamp_thud",
+   "startFrame": 25680,
+   "endFrame": 27510
+  },
+  {
+   "start": 459.5,
+   "end": 485.0,
+   "type": "FlowStepRow",
+   "steps": [
+    "EAT FULL MEAL FIRST",
+    "STRICT PAPER LIST",
+    "FIXED CASH ENVELOPE ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 27570,
+   "endFrame": 29100
+  },
+  {
+   "start": 486.0,
+   "end": 495.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #5 MONTHLY SAVING",
+   "from": 0,
+   "to": 750,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "IMPULSE BUY STOPPED ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 29160,
+   "endFrame": 29730
+  },
+  {
+   "start": 497.0,
+   "end": 526.5,
+   "type": "SideInfoCard",
+   "title": "SECRET #6: COSTLY KITCHEN BASICS",
+   "subtitle": "BOUGHT PASTE, CURD, MASALAS & HERBS ADD UP!",
+   "sfx": "whoosh_soft",
+   "startFrame": 29820,
+   "endFrame": 31590
+  },
+  {
+   "start": 527.5,
+   "end": 553.0,
+   "type": "SequentialPillRow",
+   "pills": [
+    "20-MIN SUNDAY PASTE & MASALA",
+    "MALAI → PURE GHEE",
+    "BALCONY CURRY LEAF & CORIANDER ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 31650,
+   "endFrame": 33180
+  },
+  {
+   "start": 554.0,
+   "end": 562.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #6 MONTHLY SAVING",
+   "from": 0,
+   "to": 700,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "PURE + MONEY SAVED ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 33240,
+   "endFrame": 33750
+  },
+  {
+   "start": 564.0,
+   "end": 579.5,
+   "type": "SideInfoCard",
+   "title": "SECRET #7: SEASON-SMART BUYING",
+   "subtitle": "DON'T BUY ₹100/KG TOMATOES WHEN ₹15/KG EXISTS!",
+   "sfx": "whoosh_soft",
+   "startFrame": 33840,
+   "endFrame": 34770
+  },
+  {
+   "start": 580.5,
+   "end": 608.0,
+   "type": "SequentialPillRow",
+   "pills": [
+    "PICKLES & MAGAYA",
+    "SUN-DRIED VADIYALU",
+    "TOMATO PUREE",
+    "LOWER DOCTOR BILLS ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 34830,
+   "endFrame": 36480
+  },
+  {
+   "start": 609.0,
+   "end": 619.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #7 MONTHLY SAVING",
+   "from": 0,
+   "to": 600,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "SEASONAL SHIELD ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 36540,
+   "endFrame": 37170
+  },
+  {
+   "start": 621.0,
+   "end": 648.5,
+   "type": "TiltedAlertStamp",
+   "title": "SECRET #8 TRAP: NEW STOCK ON TOP → OLD STOCK GETS BUGS! ✕",
+   "sfx": "stamp_thud",
+   "startFrame": 37260,
+   "endFrame": 38910
+  },
+  {
+   "start": 649.5,
+   "end": 681.0,
+   "type": "FlowStepRow",
+   "steps": [
+    "28TH–31ST: ₹0 NEW BUYING",
+    "COOK FROM PANTRY JARS",
+    "SEPARATE RADDI CASH JAR ✓"
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 38970,
+   "endFrame": 40860
+  },
+  {
+   "start": 682.0,
+   "end": 691.5,
+   "type": "RollingCounterCard",
+   "label": "SECRET #8 MONTHLY SAVING",
+   "from": 0,
+   "to": 500,
+   "prefix": "₹",
+   "suffix": " / MO",
+   "pill": "PANTRY + SCRAP JAR ✓",
+   "pillColor": "emerald",
+   "sfx": "emerald_chime",
+   "startFrame": 40920,
+   "endFrame": 41490
+  },
+  {
+   "start": 693.0,
+   "end": 727.0,
+   "type": "ChecklistCard",
+   "title": "ALL 8 KITCHEN SECRETS TOTALLED",
+   "items": [
+    {
+     "at": 696.0,
+     "text": "#1 BULK ₹1,100  |  #2 FRIDGE ₹800  |  #3 APPS ₹1,000 ✓",
+     "atFrame": 41760
+    },
+    {
+     "at": 706.0,
+     "text": "#4 GAS ₹550  |  #5 LIST ₹750  |  #6 HOME ₹700 ✓",
+     "atFrame": 42360
+    },
+    {
+     "at": 716.0,
+     "text": "#7 SEASON ₹600  |  #8 PANTRY + RADDI ₹500 ✓",
+     "atFrame": 42960
+    }
+   ],
+   "sfx": "pop_pill",
+   "startFrame": 41580,
+   "endFrame": 43620
+  },
+  {
+   "start": 727.5,
+   "end": 737.5,
+   "type": "RollingCounterCard",
+   "label": "TOTAL SAVED WITHOUT SALARY HIKE",
+   "from": 6000,
+   "to": 72000,
+   "prefix": "₹",
+   "suffix": " / YR",
+   "pill": "₹6,000 / MO = ₹72,000 / YEAR ✓",
+   "pillColor": "gold",
+   "sfx": "gold_bell",
+   "startFrame": 43650,
+   "endFrame": 44250
+  },
+  {
+   "start": 738.5,
+   "end": 755.5,
+   "type": "TiltedAlertStamp",
+   "title": "DON'T HIDE IN MASALA DABBA! PUT ₹6,000 TO WORK ON 1ST! ⚠️",
+   "sfx": "stamp_thud",
+   "startFrame": 44310,
+   "endFrame": 45330
+  },
+  {
+   "start": 756.5,
+   "end": 785.5,
+   "type": "FlowStepRow",
+   "steps": [
+    "₹3,000 POST OFFICE RD",
+    "₹3,000 NIFTY 50 SIP",
+    "AUTO-SAVE ON 1ST ✓"
+   ],
+   "sfx": "emerald_chime",
+   "startFrame": 45390,
+   "endFrame": 47130
+  },
+  {
+   "start": 786.5,
+   "end": 804.5,
+   "type": "RollingCounterCard",
+   "label": "₹6,000/MO SIP FOR 10 YEARS (@ 12%)",
+   "from": 720000,
+   "to": 1394000,
+   "prefix": "₹",
+   "suffix": "",
+   "pill": "₹13,94,000 WEALTH BUILT ✓",
+   "pillColor": "emerald",
+   "sfx": "counter_tick",
+   "startFrame": 47190,
+   "endFrame": 48270
+  },
+  {
+   "start": 805.5,
+   "end": 815.5,
+   "type": "RollingCounterCard",
+   "label": "IN 15 YEARS FROM KITCHEN SAVINGS ALONE",
+   "from": 1394000,
+   "to": 3027000,
+   "prefix": "₹",
+   "suffix": "",
+   "pill": "₹30,27,000 CORPUS ✓",
+   "pillColor": "gold",
+   "sfx": "gold_bell",
+   "startFrame": 48330,
+   "endFrame": 48930
+  },
+  {
+   "start": 816.5,
+   "end": 858.5,
+   "type": "EmeraldCard",
+   "title": "YEAR 1 CLIMAX: SRAVANI SHOWS ₹72,000 PASSBOOK + SIP! ✓",
+   "subtitle": "KARTHIK LEFT SPEECHLESS • STRONG FOUNDATION FROM THE KITCHEN",
+   "sfx": "gold_bell",
+   "startFrame": 48990,
+   "endFrame": 51510
+  },
+  {
+   "start": 860.0,
+   "end": 895.0,
+   "type": "GoldRuleCard",
+   "title": "WHICH SECRET WILL YOU START TOMORROW?",
+   "subtitle": "COMMENT BELOW & SHARE IN FAMILY GROUPS 👇 • SUBSCRIBE LAKSHMI LABH",
+   "sfx": "gold_bell",
+   "startFrame": 51600,
+   "endFrame": 53608
+  }
+ ]
+}
